@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Shrehan | Developer Profile</title>
+<style>
+  :root{
+    --bg1:#0a0a0a;
+    --bg2:#161616;
+    --card-bg: rgba(20,20,20,0.7);
+    --accent-1: #667eea;
+    --accent-2: #764ba2;
+    --muted: #b0b0b0;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    min-height:100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg,var(--bg1) 0%, var(--bg2) 100%);
+    color: #e6e6e6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:22px;
+  }
+
+  .container{
+    width:100%;
+    max-width:1000px;
+    border-radius:22px;
+    padding:36px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    border:1px solid rgba(255,255,255,0.04);
+    backdrop-filter: blur(8px);
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:28px;
+  }
+
+  .left {
+    padding-right:10px;
+  }
+
+  .header{
+    text-align:left;
+    border-bottom:1px solid rgba(255,255,255,0.04);
+    padding-bottom:18px;
+    margin-bottom:18px;
+  }
+
+  .name{
+    font-size:2.4rem;
+    font-weight:800;
+    line-height:1.05;
+    background: linear-gradient(135deg,var(--accent-1),var(--accent-2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+
+  .education{
+    color: #9a9a9a;
+    margin-top:6px;
+    font-size:0.98rem;
+  }
+
+  .section{margin-bottom:18px}
+  .section-title{
+    font-size:1.05rem;
+    font-weight:700;
+    color:#fff;
+    display:flex;
+    gap:10px;
+    align-items:center;
+  }
+  .section-title::before{
+    content:'';
+    width:4px;height:28px;border-radius:3px;
+    background: linear-gradient(135deg,var(--accent-1),var(--accent-2));
+  }
+
+  .tag-container{
+    margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;
+  }
+  .tag{
+    padding:8px 14px;border-radius:20px;
+    background: rgba(102,126,234,0.08);
+    border:1px solid rgba(102,126,234,0.18);
+    font-size:0.9rem;color:#e6e6e6;
+  }
+
+  .fun-fact{
+    margin-top:10px;
+    padding:14px;border-radius:10px;
+    background: linear-gradient(180deg, rgba(102,126,234,0.06), rgba(118,75,162,0.04));
+    border-left:4px solid var(--accent-1);
+    color:var(--muted);
+    font-style:italic;
+  }
+
+  /* RIGHT column: 3D robot card */
+  .right{
+    display:flex;flex-direction:column;gap:12px;
+    align-items:stretch;
+  }
+
+  .spline-card{
+    position:relative;
+    border-radius:16px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.05);
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.0));
+    box-shadow:
+      0 10px 30px rgba(0,0,0,0.6),
+      0 4px 20px rgba(118,75,162,0.06) inset;
+    aspect-ratio: 16/10;
+    min-height:300px;
+    transition: transform 450ms cubic-bezier(.2,.9,.3,1), box-shadow 300ms;
+  }
+
+  .spline-card:hover{
+    transform: translateY(-6px) rotateX(2deg) rotateY(-2deg) scale(1.02);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.7), 0 8px 30px rgba(102,126,234,0.06);
+  }
+
+  .spline-card iframe{
+    width:100%;height:100%;border:0;display:block;
+    pointer-events:auto;
+  }
+
+  .placeholder{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background: linear-gradient(180deg, rgba(10,10,10,0.2), rgba(0,0,0,0.25));
+    z-index:5;
+    transition: opacity 280ms;
+  }
+  .placeholder.hidden{ opacity:0; visibility:hidden; pointer-events:none }
+
+  .loader {
+    width:64px;height:64px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    font-size:0.9rem;color:var(--muted);
+  }
+
+  .spline-caption{
+    font-size:0.92rem;color:var(--muted);display:flex;align-items:center;gap:10px;
+  }
+  .spline-caption b{ color:#fff }
+
+  @media (max-width:980px){
+    .container{grid-template-columns: 1fr; padding:20px}
+    .right{order:-1}
+    .spline-card{min-height:360px}
+  }
+
+  @media (max-width:520px){
+    .name{font-size:1.6rem}
+    .spline-card{min-height:260px}
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main">
+    <div class="left">
+      <div class="header">
+        <div class="name">Shrehan</div>
+        <div class="education">IIT Kharagpur</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Currently Working On</div>
+        <div class="tag-container">
+          <span class="tag">React.js</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Firebase</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">C++</span>
+          <span class="tag">Rust</span>
+          <span class="tag">Go</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Interests</div>
+        <div class="tag-container">
+          <span class="tag">Web Applications</span>
+          <span class="tag">Developer Tools</span>
+          <span class="tag">Programming Languages</span>
+          <span class="tag">System Design</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Currently Learning</div>
+        <div class="tag-container">
+          <span class="tag">System Architecture</span>
+          <span class="tag">Cloud Infrastructure</span>
+          <span class="tag">Scalable Backends</span>
+          <span class="tag">OS Internals</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Ask Me About</div>
+        <div class="tag-container">
+          <span class="tag">Web Dev</span>
+          <span class="tag">Tech</span>
+          <span class="tag">Software Engineering</span>
+          <span class="tag">Programming Languages</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Fun Fact</div>
+        <div class="fun-fact">Coffee transforms my code from bugs to features!</div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="spline-card" id="splineCard" aria-label="3D robot preview (Spline)">
+        <!-- loading placeholder -->
+        <div id="placeholder" class="placeholder" role="status" aria-live="polite">
+          <div class="loader">Loading 3D…</div>
+        </div>
+
+        <!-- Spline iframe -->
+        <iframe id="splineIframe"
+          src="https://my.spline.design/genkubgreetingrobot-msTq1tbgipGq49d4gfEVAGwa/"
+          title="Genku Greeting Robot - interactive 3D model"
+          loading="lazy"
+          allow="fullscreen; vr; xr; camera; gyroscope; autoplay"
+          referrerpolicy="no-referrer"
+        ></iframe>
+      </div>
+
+      <div class="spline-caption">
+        <div style="width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));"></div>
+        <div>Interactive 3D robot — hover to tilt and explore.</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const iframe = document.getElementById('splineIframe');
+  const placeholder = document.getElementById('placeholder');
+
+  iframe.addEventListener('load', () => {
+    setTimeout(() => placeholder.classList.add('hidden'), 400);
+  });
+
+  // hide placeholder if it takes too long to load
+  setTimeout(() => {
+    if (!placeholder.classList.contains('hidden')) {
+      placeholder.classList.add('hidden');
+    }
+  }, 6000);
+</script>
+</body>
+</html>
